@@ -6,7 +6,27 @@ Clone the source:
 git clone https://github.com/asommer70/dvdpila.git
 ```
 
-Setup the database:
+For more information on using git click [here](http://git-scm.com/book).
+
+Setup the database, assuming you have a [PostgreSQL](https://help.ubuntu.com/community/PostgreSQL) server on [Ubuntu 14.04](http://www.ubuntu.com/download/server):
 
 ```
+sudo -u postgres createdb pila
 ```
+
+* Change the database name of *pila* to whatever you would like.
+
+Edit */etc/postgresql/current/main/pg_hba.conf* (adjust *current* to the version of PostgreSQL) and add permission for a *pila_user* to access the *pila* database:
+
+```
+host    pila            pila_user            192.168.1.22/32         md5
+```
+
+* Change the IP address to the server running the DVD Pila! web app, and adjust the database and username if using different names.
+
+Restart PostgreSQL:
+
+```
+sudo service postgresql restart
+```
+
