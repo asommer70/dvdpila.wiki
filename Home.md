@@ -1,10 +1,12 @@
 #Installation
 
-Clone the source:
+## Clone the Source Luke
 
 ```
 git clone https://github.com/asommer70/dvdpila.git
 ```
+
+## Setup the Database (where the data lives)
 
 For more information on using git click [here](http://git-scm.com/book).
 
@@ -29,4 +31,10 @@ Restart PostgreSQL:
 ```
 sudo service postgresql restart
 ```
+
+## Configure the Web App
+
+## Run the Web Server
+
+## And Bob's Your Uncle
 
