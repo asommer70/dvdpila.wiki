@@ -42,7 +42,7 @@ Use the *-h hostname* option if you cloned the source to a machine other than yo
 
 * For more information on [PostgreSQL](http://www.postgresql.org/docs/9.3/interactive/index.html).
 
-## Configure the Web App (gotta tell it where the data lives)
+## Config the Server (gotta tell it where the data lives)
 
 ## Run the Web Server
 
