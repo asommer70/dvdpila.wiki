@@ -32,6 +32,14 @@ Restart PostgreSQL:
 sudo service postgresql restart
 ```
 
+Add the *dvds* table schema to the database:
+
+```
+psql pila < dvdpila.sql
+```
+
+Use the *-h hostname* option if you cloned the source to a machine other than your database server.  You should now be able to use the *psql* utility to connect to the server and view information about the *dvds* table.
+
 * For more information on [PostgreSQL](http://www.postgresql.org/docs/9.3/interactive/index.html).
 
 ## Configure the Web App
