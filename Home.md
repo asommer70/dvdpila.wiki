@@ -33,6 +33,7 @@ sudo service postgresql restart
 ```
 
 * For more information on [PostgreSQL](http://www.postgresql.org/docs/9.3/interactive/index.html).
+
 ## Configure the Web App
 
 ## Run the Web Server
