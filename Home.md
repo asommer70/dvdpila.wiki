@@ -70,6 +70,8 @@ db_user: adam
 db_pass: parks
 ```
 
+* **Note:** Using an IP address for the database host dramatically improved connection time over using a hostname, but a hostname does look better in a config file.
+
 ## Run the Web Server
 
 ## And Bob's Your Uncle
