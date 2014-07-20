@@ -61,7 +61,7 @@ Edit the *config.cfg* file adjusting the database connection information for you
 host: thehoick
 db: pila
 db_user: adam
-db_pass: pivo70
+db_pass: parks
 ```
 
 ## Run the Web Server
