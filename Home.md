@@ -6,9 +6,9 @@
 git clone https://github.com/asommer70/dvdpila.git
 ```
 
-## Setup the Database (where the data lives)
+* For more information on using git click [here](http://git-scm.com/book).
 
-For more information on using git click [here](http://git-scm.com/book).
+## Setup the Database (where the data lives)
 
 Setup the database, assuming you have a [PostgreSQL](https://help.ubuntu.com/community/PostgreSQL) server on [Ubuntu 14.04](http://www.ubuntu.com/download/server):
 
@@ -32,6 +32,7 @@ Restart PostgreSQL:
 sudo service postgresql restart
 ```
 
+* For more information on [PostgreSQL](http://www.postgresql.org/docs/9.3/interactive/index.html).
 ## Configure the Web App
 
 ## Run the Web Server
