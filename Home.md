@@ -1,4 +1,14 @@
-#Installation
+# Prerequisites Installation
+
+Install Flask:
+
+```
+sudo pip install Flask
+```
+
+* See the [Flask Installation](http://flask.pocoo.org/docs/installation/) documentation for additional options.
+
+# DVD Pila! Installation
 
 ## Clone the Source Luke
 
@@ -43,6 +53,16 @@ Use the *-h hostname* option if you cloned the source to a machine other than yo
 * For more information on [PostgreSQL](http://www.postgresql.org/docs/9.3/interactive/index.html).
 
 ## Config the Server (gotta tell it where the data lives)
+
+Edit the *config.cfg* file adjusting the database connection information for your environment:
+
+```
+[Database]
+host: thehoick
+db: pila
+db_user: adam
+db_pass: pivo70
+```
 
 ## Run the Web Server
 
