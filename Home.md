@@ -54,6 +54,12 @@ Use the *-h hostname* option if you cloned the source to a machine other than yo
 
 ## Config the Server (gotta tell it where the data lives)
 
+Copy the *sample-config.cfg* file to *config.cfg*:
+
+```
+cp sample-config.cfg config.cfg
+```
+
 Edit the *config.cfg* file adjusting the database connection information for your environment:
 
 ```
