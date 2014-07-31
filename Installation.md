@@ -92,11 +92,31 @@ host: thehoick
 db: pila
 db_user: adam
 db_pass: parks
+
+[Server]
+debug: true
+upload_folder: static/images
+allowed_ext: 'svg', 'png', 'jpg', 'jpeg', 'gif'
 ```
 
 * **Note:** Using an IP address for the database host dramatically improved connection time over using a hostname, but a hostname does look better in a config file.
 
 ## Run the Web Server
 
+This guide uses [Tornado](http://www.tornadoweb.org/en/stable/) to run the Flask server, and [upstart](http://upstart.ubuntu.com/) to keep things running.  There are other options for running servers, so please don't feel you have to make the same choices.
+
+Copy the *upstart_dvdpila.conf* file to */etc/init*:
+
+```
+sudo cp upstart_dvdpila.conf /etc/init/dvdpila.conf
+```
+
+Start the service:
+
+```
+sudo service dvdpila start
+```
+
 ## And Bob's Your Uncle
 
+If all goes well you should be able to reach your new DVD Pila! site at http://$servername:5000.
