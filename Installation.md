@@ -8,6 +8,30 @@ sudo pip install Flask
 
 * See the [Flask Installation](http://flask.pocoo.org/docs/installation/) documentation for additional options.
 
+Install psycopg2:
+
+```
+sudo pip install psycopg2
+```
+
+* See the [PsycoPG documentation](http://pythonhosted.org//psycopg2/) for more info.
+
+Install the Python duckduckgo library:
+
+```
+sudo pip install duckduckgo
+```
+
+* Click [here](https://pypi.python.org/pypi/duckduckgo2/0.2) for more information on the library.
+
+If you want to use [Tornado](http://www.tornadoweb.org/en/stable/) to serve your production DVD Pila! install, install it with:
+
+```
+sudo pip install tornado
+```
+
+* Note: There are other ways to [deploy Flask apps](http://flask.pocoo.org/docs/deploying/) feel free to use whichever you'd like.
+
 # DVD Pila! Installation
 
 ## Clone the Source Luke
