@@ -105,6 +105,12 @@ allowed_ext: 'svg', 'png', 'jpg', 'jpeg', 'gif'
 
 This guide uses [Tornado](http://www.tornadoweb.org/en/stable/) to run the Flask server, and [upstart](http://upstart.ubuntu.com/) to keep things running.  There are other options for running servers, so please don't feel you have to make the same choices.
 
+Edit the *upstart_dvdpila.conf* file changing the *exec* path to where you cloned/extracted the source:
+
+```
+exec /home/adam/work/dvdpila/tornado_server.py
+```
+
 Copy the *upstart_dvdpila.conf* file to */etc/init*:
 
 ```
