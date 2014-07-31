@@ -42,6 +42,8 @@ git clone https://github.com/asommer70/dvdpila.git
 
 * For more information on using git click [here](http://git-scm.com/book).
 
+Or download the [release zip file](https://github.com/asommer70/dvdpila/releases) and extract it.  You know if you're not into the whole brevity thing.
+
 ## Setup the Database (where the data lives)
 
 Setup the database, assuming you have a [PostgreSQL](https://help.ubuntu.com/community/PostgreSQL) server on [Ubuntu 14.04](http://www.ubuntu.com/download/server):
