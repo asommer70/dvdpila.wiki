@@ -1,36 +1,55 @@
-# Prerequisites Installation
+# Overview
 
-Install Flask:
+DVD Pila! is a [Ruby on Rails](http://rubyonrails.org/) application and there are many ways to run a Rails application in a production environment.  This guide will cover serving a Rails app with [Apache](http://httpd.apache.org/) and [Passenger](https://www.phusionpassenger.com/) with a [PostgreSQL](http://www.postgresql.org/) backend.
 
-```
-sudo pip install Flask
-```
+This guide covers installing DVD Pila! on a server running Ubuntu Server 14.04 LTS.  You can also run DVD Pila! on an Ubuntu workstation using the same commands and configurations.
 
-* See the [Flask Installation](http://flask.pocoo.org/docs/installation/) documentation for additional options.
+There are some great guides for installing Ruby, Rails, and Passenger and here is a [recent one](http://codepen.io/asommer70/blog/installing-ruby-rails-and-passenger-on-ubuntu-an-admin-s-guide) that is the basis for this page.  Please read through the [post](http://codepen.io/asommer70/blog/installing-ruby-rails-and-passenger-on-ubuntu-an-admin-s-guide) for more explanation of the commands listed here.
 
-Install psycopg2:
+# Installing Ruby
 
-```
-sudo pip install psycopg2
-```
-
-* See the [PsycoPG documentation](http://pythonhosted.org//psycopg2/) for more info.
-
-Install the Python duckduckgo library:
+## rbenv
 
 ```
-sudo pip install duckduckgo
+git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
+echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+source .bashrc
+type rbenv
 ```
 
-* Click [here](https://pypi.python.org/pypi/duckduckgo2/0.2) for more information on the library.
-
-If you want to use [Tornado](http://www.tornadoweb.org/en/stable/) to serve your production DVD Pila! install, install it with:
+## ruby-build
 
 ```
-sudo pip install tornado
+git clone https://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+rbenv install -l
 ```
 
-* Note: There are other ways to [deploy Flask apps](http://flask.pocoo.org/docs/deploying/) feel free to use whichever you'd like.
+## Ruby
+
+```
+sudo apt-get install curl build-essential zlib1g-dev libssl-dev nodejs
+rbenv install 2.2.2
+rbenv versions
+rbenv global 2.2.2
+ruby -v
+```
+
+**Note:** Adjust the Ruby version number above to match the latest version you'd like to install.
+
+## Ruby on Rails
+
+Edit the **~/.gemrc** file if you'd like to skip installing local documentation for all your gems:
+
+```
+gem: --no-document
+```
+
+Install Rails:
+
+```
+gem install rails bundler
+```
 
 # DVD Pila! Installation
 
