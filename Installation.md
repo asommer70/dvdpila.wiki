@@ -6,7 +6,7 @@ This guide covers installing DVD Pila! on a server running Ubuntu Server 14.04 L
 
 There are some great guides for installing Ruby, Rails, and Passenger and here is a [recent one](http://codepen.io/asommer70/blog/installing-ruby-rails-and-passenger-on-ubuntu-an-admin-s-guide) that is the basis for this page.  Please read through the [post](http://codepen.io/asommer70/blog/installing-ruby-rails-and-passenger-on-ubuntu-an-admin-s-guide) for more explanation of the commands listed here.
 
-# Installing Ruby
+# Installing Ruby, Ruby on Rails, and Other Pre-Requisites
 
 ## rbenv
 
@@ -51,19 +51,7 @@ Install Rails:
 gem install rails bundler
 ```
 
-# DVD Pila! Installation
-
-## Clone the Source Luke
-
-```
-git clone https://github.com/asommer70/dvdpila.git
-```
-
-* For more information on using git click [here](http://git-scm.com/book).
-
-Or download the [release zip file](https://github.com/asommer70/dvdpila/releases) and extract it.  You know if you're not into the whole brevity thing.
-
-## Setup the Database (where the data lives)
+# Setup the Database (where the data lives)
 
 Setup the database, assuming you have a [PostgreSQL](https://help.ubuntu.com/community/PostgreSQL) server on [Ubuntu 14.04](http://www.ubuntu.com/download/server):
 
@@ -87,63 +75,109 @@ Restart PostgreSQL:
 sudo service postgresql restart
 ```
 
-Add the *dvds* table schema to the database:
-
-```
-psql pila < dvdpila.sql
-```
-
-Use the *-h hostname* option if you cloned the source to a machine other than your database server.  You should now be able to use the *psql* utility to connect to the server and view information about the *dvds* table.
-
 * For more information on [PostgreSQL](http://www.postgresql.org/docs/9.3/interactive/index.html).
 
-## Config the Server (gotta tell it where the data lives)
+# DVD Pila! Installation
 
-Copy the *sample-config.cfg* file to *config.cfg*:
-
-```
-cp sample-config.cfg config.cfg
-```
-
-Edit the *config.cfg* file adjusting the database connection information for your environment:
+## Clone the Source Luke
 
 ```
-[Database]
-host: thehoick
-db: pila
-db_user: adam
-db_pass: parks
-
-[Server]
-debug: true
-upload_folder: static/images
-allowed_ext: 'svg', 'png', 'jpg', 'jpeg', 'gif'
+git clone https://github.com/asommer70/dvdpila.git
 ```
 
-* **Note:** Using an IP address for the database host dramatically improved connection time over using a hostname, but a hostname does look better in a config file.
+* For more information on using git click [here](http://git-scm.com/book).
 
-## Run the Web Server
+Or download the [release zip file](https://github.com/asommer70/dvdpila/releases) and extract it.  You know if you're not into the whole brevity thing.
 
-This guide uses [Tornado](http://www.tornadoweb.org/en/stable/) to run the Flask server, and [upstart](http://upstart.ubuntu.com/) to keep things running.  There are other options for running servers, so please don't feel you have to make the same choices.
+## Install Rails gems
 
-Edit the *upstart_dvdpila.conf* file changing the *exec* path to where you cloned/extracted the source:
-
-```
-exec /home/adam/work/dvdpila/tornado_server.py
-```
-
-Copy the *upstart_dvdpila.conf* file to */etc/init*:
+DVD Pila! relies on several libraries distribute through Ruby gems and managed by *bundler*. In the root directory of **dvdpila** enter:
 
 ```
-sudo cp upstart_dvdpila.conf /etc/init/dvdpila.conf
+bundle install
 ```
 
-Start the service:
+If you are missing any build dependencies you should be able to install them with ```apt-get install```.
+
+## Migrate the Database
+
+Create the tables in the database with:
 
 ```
-sudo service dvdpila start
+bin/rake db:migrate RAILS_ENV=production
+```
+
+# Install Passenger
+
+## Install Apt Repo
+
+```
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 561F9B9CAC40B2F7
+sudo apt-get install apt-transport-https ca-certificates
+```
+
+Create a new *apt-sources* file in **/etc/apt/sources.list.d/passenger.list** with the contents of:
+
+```
+# Ubuntu 14.04
+deb https://oss-binaries.phusionpassenger.com/apt/passenger trusty main
+```
+
+Adjust file permissions:
+
+```
+sudo chown root: /etc/apt/sources.list.d/passenger.list
+sudo chmod 600 /etc/apt/sources.list.d/passenger.list
+```
+
+## Install the Passenger Package
+
+```
+sudo apt-get update
+sudo apt-get install libapache2-mod-passenger
+```
+
+Restart Apache:
+
+```
+sudo service apache2 restart
+```
+
+## Configure Passenger
+
+Create a config file for DVD Pila! **/etc/apache2/sites-available/dvdpila.conf** (or whatever you'd like to name your site) and add these config options:
+
+```
+<VirtualHost *:80>
+  ServerName dvdpila
+  DocumentRoot /var/www/dvdpila/public
+
+  <Directory /var/www/dvdpila/public>
+    Allow from all
+    Options -MultiViews
+    Require all granted
+  </Directory>
+</VirtualHost>
+```
+
+Edit **/etc/apache2/mods-available/passenger.conf** to match:
+
+```
+<IfModule mod_passenger.c>
+    PassengerRoot /usr/lib/ruby/vendor_ruby/phusion_passenger/locations.ini
+    PassengerDefaultRuby /home/$YOUR_HOME_DIRECTORY/.rbenv/shims/ruby
+ </IfModule>
+```
+
+The important option is the **PassengerDefaultRuby** configuration.  Passenger needs to know not to use the system version of Ruby, but the one installed with **rbenv**.
+
+Enable the new site and restart Apache:
+
+```
+sudo a2ensite dvdpila.conf
+sudo service apache2 restart
 ```
 
 ## And Bob's Your Uncle
 
-If all goes well you should be able to reach your new DVD Pila! site at http://$servername:5000.
+If all goes well you should be able to reach your new DVD Pila! site at http://dvdpila (or wherever you set the *ServerName* directive in your Apache site config file).
