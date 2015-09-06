@@ -145,6 +145,19 @@ sudo service apache2 restart
 
 ## Configure Passenger
 
+Edit **/etc/apache2/mods-available/passenger.conf** to match:
+
+```
+<IfModule mod_passenger.c>
+    PassengerRoot /usr/lib/ruby/vendor_ruby/phusion_passenger/locations.ini
+    PassengerDefaultRuby /home/$YOUR_HOME_DIRECTORY/.rbenv/shims/ruby
+ </IfModule>
+```
+
+The important option is the **PassengerDefaultRuby** configuration.  Passenger needs to know not to use the system version of Ruby, but the one installed with **rbenv**.
+
+# Configure Apache
+
 Create a config file for DVD Pila! **/etc/apache2/sites-available/dvdpila.conf** (or whatever you'd like to name your site) and add these config options:
 
 ```
@@ -159,17 +172,6 @@ Create a config file for DVD Pila! **/etc/apache2/sites-available/dvdpila.conf**
   </Directory>
 </VirtualHost>
 ```
-
-Edit **/etc/apache2/mods-available/passenger.conf** to match:
-
-```
-<IfModule mod_passenger.c>
-    PassengerRoot /usr/lib/ruby/vendor_ruby/phusion_passenger/locations.ini
-    PassengerDefaultRuby /home/$YOUR_HOME_DIRECTORY/.rbenv/shims/ruby
- </IfModule>
-```
-
-The important option is the **PassengerDefaultRuby** configuration.  Passenger needs to know not to use the system version of Ruby, but the one installed with **rbenv**.
 
 Enable the new site and restart Apache:
 
